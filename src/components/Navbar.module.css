@@ -1,146 +1,146 @@
-.navbar {
-    position: fixed;
-    top: 2rem;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: center;
+.navShell {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    padding: 1rem 1rem 0.75rem;
+    background: linear-gradient(to bottom, var(--background) 68%, transparent 100%);
     pointer-events: none;
 }
 
-.container {
+.navBar {
+    pointer-events: auto;
+    max-width: 720px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 100%;
-    max-width: 1200px;
-    position: relative;
-    padding: 0 2rem;
+    justify-content: space-between;
+    gap: 0.75rem;
 }
 
-.navPill {
-    display: flex;
+.toyDock {
+    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 1rem 2rem;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.65);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    pointer-events: auto;
+    padding: 7px 9px 10px;
+    background: var(--background-translucent);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow-md);
+    transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
-:global([data-theme='dark']) .navPill {
-    background: rgba(20, 20, 22, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-}
-
-.link {
-    font-size: 0.95rem;
-    color: var(--foreground);
-    opacity: 0.6;
+.toyBlock {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--blk-idle-bg);
+    color: var(--muted-foreground);
+    font-size: 0.85rem;
     font-weight: 500;
-    transition: opacity 0.2s ease, color 0.2s ease, background 0.2s ease;
-    padding: 0.5rem 1rem;
-    border-radius: 9999px;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 3px 0 var(--blk-idle-edge), 0 4px 10px rgba(31, 30, 28, 0.04);
+    transition:
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 0.28s ease,
+        color 0.28s ease,
+        box-shadow 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+        border-color 0.28s ease;
+    will-change: transform;
 }
 
-.link:hover {
-    opacity: 1;
+.toyBlock:hover {
     color: var(--foreground);
-    background: rgba(0, 0, 0, 0.05);
 }
 
-:global([data-theme='dark']) .link:hover {
-    background: rgba(255, 255, 255, 0.1);
+.toyBlock:active {
+    transform: translateY(2px) scale(0.97) !important;
+    box-shadow: 0 1px 0 var(--blk-idle-edge) !important;
 }
 
-.link:focus-visible {
+.toyBlock:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-    opacity: 1;
 }
 
-.link:active {
-    opacity: 0.7;
-}
-
-.active {
-    opacity: 1;
-    color: #2dd4bf;
-    background: rgba(45, 212, 191, 0.1);
-}
-
-:global([data-theme='dark']) .active {
-    color: #2dd4bf;
-    background: rgba(45, 212, 191, 0.15);
-}
-
-/* Floating Theme Toggle */
-.toggleWrapper {
-    pointer-events: auto;
-    position: absolute;
-    right: 2rem;
-    background: rgba(255, 255, 255, 0.65);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    display: flex;
+.blockIcon {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-:global([data-theme='dark']) .toggleWrapper {
-    background: rgba(20, 20, 22, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+.toyBlock:hover .blockIcon {
+    transform: rotate(-8deg) scale(1.14);
+}
+
+.toyBlock::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+    transition: opacity 0.25s ease, transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.active::after {
+    opacity: 0.75;
+    transform: translateX(-50%) scale(1);
+}
+
+.block_home.active {
+    background: var(--blk-home-bg);
+    color: var(--blk-home-ink);
+    border-color: transparent;
+    box-shadow: 0 3px 0 var(--blk-home-edge), 0 6px 14px rgba(158, 85, 48, 0.12);
+}
+
+.block_about.active {
+    background: var(--blk-about-bg);
+    color: var(--blk-about-ink);
+    border-color: transparent;
+    box-shadow: 0 3px 0 var(--blk-about-edge), 0 6px 14px rgba(62, 107, 75, 0.12);
+}
+
+.block_projects.active {
+    background: var(--blk-projects-bg);
+    color: var(--blk-projects-ink);
+    border-color: transparent;
+    box-shadow: 0 3px 0 var(--blk-projects-edge), 0 6px 14px rgba(61, 94, 125, 0.12);
+}
+
+.block_blog.active {
+    background: var(--blk-blog-bg);
+    color: var(--blk-blog-ink);
+    border-color: transparent;
+    box-shadow: 0 3px 0 var(--blk-blog-edge), 0 6px 14px rgba(135, 104, 36, 0.12);
 }
 
 @media (max-width: 640px) {
-    .navbar {
-        top: 1rem;
+    .navShell {
+        padding: 0.75rem 0.75rem 0.5rem;
     }
 
-    .container {
-        padding: 0 1rem;
-        justify-content: center;
+    .toyDock {
+        gap: 4px;
+        padding: 5px 6px 8px;
     }
 
-    .navPill {
-        padding: 0.5rem 0.75rem;
-        flex-wrap: nowrap;
-        gap: 0.25rem;
-    }
-
-    .link {
-        font-size: 0.8rem;
-        padding: 0.4rem 0.6rem;
-    }
-
-    .toggleWrapper {
-        position: relative;
-        right: auto;
-        margin-left: 0.5rem;
-        width: 36px;
-        height: 36px;
-        background: transparent;
-        border: none;
-        box-shadow: none;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .link {
-        transition: none;
+    .toyBlock {
+        padding: 7px 9px;
+        font-size: 0.78rem;
+        gap: 5px;
     }
 }
