@@ -2,12 +2,15 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { FiChevronDown } from 'react-icons/fi';
 import styles from './ExperienceSection.module.css';
 
 const TIMELINE_DATA = [
     {
         id: 'aether',
         type: 'Work',
+        badgeColor: 'projects',
+        initials: 'AE',
         role: 'Software Developer Intern',
         company: 'AETHER',
         logo: '/assets/aether-logo.png',
@@ -21,6 +24,8 @@ const TIMELINE_DATA = [
     {
         id: 'quik',
         type: 'Work',
+        badgeColor: 'home',
+        initials: 'PQ',
         role: 'Co-Founder',
         company: 'Project Quik',
         logo: '/assets/quik-logo.png',
@@ -40,6 +45,8 @@ Visit https://projectquik.co to learn more about us!`,
     {
         id: 'acjc',
         type: 'Education',
+        badgeColor: 'about',
+        initials: 'AC',
         role: 'Junior College',
         company: 'Anglo-Chinese Junior College',
         date: '2024 - 2025',
@@ -57,6 +64,8 @@ Key Achievements:
     {
         id: 'sst',
         type: 'Education',
+        badgeColor: 'blog',
+        initials: 'ST',
         role: 'Secondary School',
         company: 'School of Science and Technology',
         date: '2020 - 2023',
@@ -94,10 +103,29 @@ function formatText(text) {
 }
 
 export default function ExperienceSection() {
+    const [openIds, setOpenIds] = useState(() => new Set(['aether']));
     const [selectedImage, setSelectedImage] = useState(null);
     const closeButtonRef = useRef(null);
 
-    // Escape key + focus management for modal
+    const allOpen = openIds.size === TIMELINE_DATA.length;
+
+    const toggleItem = (id) => {
+        setOpenIds((prev) => {
+            const next = new Set(prev);
+            if (next.has(id)) next.delete(id);
+            else next.add(id);
+            return next;
+        });
+    };
+
+    const toggleAll = () => {
+        if (allOpen) {
+            setOpenIds(new Set());
+        } else {
+            setOpenIds(new Set(TIMELINE_DATA.map((item) => item.id)));
+        }
+    };
+
     useEffect(() => {
         if (!selectedImage) return;
 
@@ -118,91 +146,105 @@ export default function ExperienceSection() {
     return (
         <section id="experience" className={styles.section} aria-label="Experience and Education">
             <div className={styles.innerContainer}>
-                <h2 className={styles.title}>Experience & Education</h2>
+                <div className={styles.headerRow}>
+                    <h2 className={styles.title}>Experience &amp; Education</h2>
+                    <button type="button" onClick={toggleAll} className={styles.toggleAllBtn}>
+                        {allOpen ? 'Collapse all' : 'Expand all'}
+                    </button>
+                </div>
 
-                <div className={styles.timeline}>
-                    {TIMELINE_DATA.map((item) => (
-                        <article key={item.id} className={styles.timelineItem}>
-                            <div className={styles.timelineDot} aria-hidden="true" />
-
-                            <div className={styles.itemMeta}>
-                                <span className={styles.period}>{item.date}</span>
-                                <span className={styles.typeBadge}>{item.type}</span>
-                            </div>
-
-                            <div className={styles.itemHeader}>
-                                {item.logo && (
-                                    <div className={styles.logoWrapper}>
-                                        <Image
-                                            src={item.logo}
-                                            alt={`${item.company} logo`}
-                                            width={34}
-                                            height={34}
-                                            style={{ objectFit: 'contain' }}
-                                        />
+                <div className={styles.cardList}>
+                    {TIMELINE_DATA.map((item) => {
+                        const isOpen = openIds.has(item.id);
+                        return (
+                            <article
+                                key={item.id}
+                                className={`${styles.card} ${isOpen ? styles.cardOpen : ''}`}
+                            >
+                                <button
+                                    type="button"
+                                    className={styles.trigger}
+                                    onClick={() => toggleItem(item.id)}
+                                    aria-expanded={isOpen}
+                                >
+                                    <div className={styles.triggerLeft}>
+                                        {item.logo ? (
+                                            <div className={styles.logoWrapper}>
+                                                <Image
+                                                    src={item.logo}
+                                                    alt={`${item.company} logo`}
+                                                    width={34}
+                                                    height={34}
+                                                    style={{ objectFit: 'contain' }}
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div className={`${styles.initialsBadge} ${styles[`tint_${item.badgeColor}`]}`}>
+                                                {item.initials}
+                                            </div>
+                                        )}
+                                        <div className={styles.metaBlock}>
+                                            <div className={styles.itemMeta}>
+                                                <span className={styles.period}>{item.date}</span>
+                                                <span className={styles.typeBadge}>{item.type}</span>
+                                            </div>
+                                            <h3 className={styles.roleTitle}>
+                                                {item.role} <span className={styles.company}>· {item.company}</span>
+                                            </h3>
+                                        </div>
                                     </div>
-                                )}
-                                <h3 className={styles.roleTitle}>
-                                    {item.role} <span className={styles.company}>· {item.company}</span>
-                                </h3>
-                            </div>
+                                    <span className={styles.chevron} aria-hidden="true">
+                                        <FiChevronDown size={18} />
+                                    </span>
+                                </button>
 
-                            {item.description && (
-                                <div className={styles.description}>{formatText(item.description)}</div>
-                            )}
+                                <div className={styles.bodyWrap}>
+                                    <div className={styles.bodyInner}>
+                                        <div className={styles.bodyContent}>
+                                            {item.description && (
+                                                <div className={styles.description}>{formatText(item.description)}</div>
+                                            )}
 
-                            {item.bullets && item.bullets.length > 0 && (
-                                <ul className={styles.bulletList}>
-                                    {item.bullets.map((bullet, idx) => (
-                                        <li key={idx}>{bullet}</li>
-                                    ))}
-                                </ul>
-                            )}
+                                            {item.achievements && item.achievements.length > 0 && (
+                                                <div className={styles.achievementsList}>
+                                                    {item.achievements.map((achievement, idx) => (
+                                                        <span key={idx} className={styles.chip}>
+                                                            {achievement}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            )}
 
-                            {item.achievements && item.achievements.length > 0 && (
-                                <div className={styles.achievementsWrapper}>
-                                    <div className={styles.achievementsList}>
-                                        {item.achievements.map((achievement, idx) => {
-                                            const isFeatured = item.featuredAchievement === achievement;
-                                            return (
-                                                <span
-                                                    key={idx}
-                                                    className={isFeatured ? styles.featuredChip : styles.chip}
-                                                >
-                                                    {achievement}
-                                                </span>
-                                            );
-                                        })}
+                                            {item.gallery && item.gallery.length > 0 && (
+                                                <div className={styles.gallery}>
+                                                    {item.gallery.map((img, idx) => (
+                                                        <button
+                                                            key={idx}
+                                                            type="button"
+                                                            className={styles.galleryItem}
+                                                            onClick={() => setSelectedImage(img)}
+                                                            aria-label={`View ${item.company} photo ${idx + 1} in full size`}
+                                                        >
+                                                            <Image
+                                                                src={img}
+                                                                alt={`${item.company} photo ${idx + 1}`}
+                                                                fill
+                                                                className={styles.galleryImg}
+                                                                sizes="(max-width: 640px) 100vw, 200px"
+                                                            />
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
-                            )}
-
-                            {item.gallery && item.gallery.length > 0 && (
-                                <div className={styles.gallery}>
-                                    {item.gallery.map((img, idx) => (
-                                        <button
-                                            key={idx}
-                                            className={styles.galleryItem}
-                                            onClick={() => setSelectedImage(img)}
-                                            aria-label={`View ${item.company} photo ${idx + 1} in full size`}
-                                        >
-                                            <Image
-                                                src={img}
-                                                alt={`${item.company} photo ${idx + 1}`}
-                                                fill
-                                                className={styles.galleryImg}
-                                                sizes="(max-width: 640px) 100vw, 200px"
-                                            />
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
-                        </article>
-                    ))}
+                            </article>
+                        );
+                    })}
                 </div>
             </div>
 
-            {/* Image Modal */}
             {selectedImage && (
                 <div
                     className={styles.modalOverlay}
@@ -213,6 +255,7 @@ export default function ExperienceSection() {
                 >
                     <button
                         ref={closeButtonRef}
+                        type="button"
                         className={styles.closeButton}
                         onClick={() => setSelectedImage(null)}
                         aria-label="Close image preview"

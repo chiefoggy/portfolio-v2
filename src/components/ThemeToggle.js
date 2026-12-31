@@ -3,39 +3,33 @@
 import { useState, useEffect } from 'react';
 import { useTheme } from 'next-themes';
 import { FiSun, FiMoon } from 'react-icons/fi';
+import styles from './ThemeToggle.module.css';
 
 export default function ThemeToggle() {
     const [mounted, setMounted] = useState(false);
-    const { theme, setTheme } = useTheme();
+    const { resolvedTheme, setTheme } = useTheme();
 
     useEffect(() => {
         setMounted(true);
     }, []);
 
     if (!mounted) {
-        return null;
+        return <div className={styles.placeholder} aria-hidden="true" />;
     }
+
+    const isDark = resolvedTheme === 'dark';
 
     return (
         <button
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="theme-toggle"
-            aria-label="Toggle Dark Mode"
-            style={{
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: '1.25rem',
-                color: 'var(--foreground)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '0.5rem',
-                borderRadius: '50%',
-                transition: 'background-color 0.2s ease',
-            }}
+            type="button"
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            className={`${styles.switch} ${isDark ? styles.dark : ''}`}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
         >
-            {theme === 'dark' ? <FiMoon /> : <FiSun />}
+            <span className={styles.thumb}>
+                {isDark ? <FiMoon size={13} /> : <FiSun size={13} />}
+            </span>
         </button>
     );
 }

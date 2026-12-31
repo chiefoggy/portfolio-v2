@@ -1,16 +1,16 @@
 .mainContainer {
-    margin-top: 6rem;
+    margin-top: 1.25rem;
 }
 
 @media (min-width: 640px) {
     .mainContainer {
-        margin-top: 7rem;
+        margin-top: 1.75rem;
     }
 }
 
 .contentWrapper {
-    margin-top: 4rem;
+    margin-top: 1.5rem;
     display: flex;
     flex-direction: column;
-    gap: 6rem;
+    gap: 3.5rem;
 }
