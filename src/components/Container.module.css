@@ -3,9 +3,15 @@
     margin-right: auto;
     width: 100%;
     max-width: 80rem;
-    /* max-w-7xl */
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .outer {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
 }
 
 @media (min-width: 1024px) {
@@ -17,8 +23,8 @@
 
 .inner {
     position: relative;
-    padding-left: 1rem;
-    padding-right: 1rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
 }
 
 @media (min-width: 640px) {

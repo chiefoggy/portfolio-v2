@@ -2,7 +2,7 @@ export const PROJECTS = [
     {
         title: 'Autonomous Feeding Robot',
         description: `1st Place Overall at the Hebbian Robotics x Google DeepMind RUA Hackathon. Built an SO-101 robotic arm with MediaPipe, OpenCV, Gemini 4 & MuJoCo visual servoing that picks up food and safely delivers a bite hands-free when you open your mouth.`,
-        tags: ['1st Place', 'Robotics', 'Gemini 4 · MuJoCo'],
+        tags: ['1st Place', 'Hackathon', 'Robotics'],
         category: 'AI / Robotics',
         image: '/assets/rua-hackathon-team.jpg',
         images: [
