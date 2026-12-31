@@ -46,6 +46,7 @@ export default function Navbar() {
     return (
         <header className={styles.navShell}>
             <div className={styles.navBar}>
+                <div className={styles.spacer} aria-hidden="true" />
                 <nav
                     className={styles.toyDock}
                     aria-label="Primary navigation"
@@ -78,7 +79,9 @@ export default function Navbar() {
                     })}
                 </nav>
 
-                <ThemeToggle />
+                <div className={styles.toggleWrap}>
+                    <ThemeToggle />
+                </div>
             </div>
         </header>
     );
