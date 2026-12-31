@@ -49,6 +49,7 @@ Visit https://projectquik.co to learn more about us!`,
         initials: 'AC',
         role: 'Junior College',
         company: 'Anglo-Chinese Junior College',
+        logo: '/assets/acjc-logo.png',
         date: '2024 - 2025',
         description: `Pursued Physics, Mathematics, Computing, and Economics at the H2 level and General Paper at the H1 level.
 
@@ -68,6 +69,7 @@ Key Achievements:
         initials: 'ST',
         role: 'Secondary School',
         company: 'School of Science and Technology',
+        logo: '/assets/sst-logo.png',
         date: '2020 - 2023',
         description: `Specialised in Computing as an Applied Subject. Active member of Robotics @ APEX and SST Inc.
 
