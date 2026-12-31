@@ -34,17 +34,17 @@ export default function Photos() {
         if (!layer) return;
         const w = layer.clientWidth || 760;
         const isNarrow = w < 620;
-        const cardW = isNarrow ? 156 : 196;
+        const cardW = isNarrow ? Math.min(156, Math.floor((w - 28) / 2)) : 196;
 
         setCards((prev) =>
             prev.map((card, i) => {
                 if (isNarrow) {
                     const col = i % 2;
                     const row = Math.floor(i / 2);
-                    const gapX = Math.max(10, (w - cardW * 2) / 3);
-                    const presets = [-4.5, 3.8, 3.2, -3.6];
+                    const gapX = Math.max(8, (w - cardW * 2) / 3);
+                    const presets = [-3.5, 3, 2.5, -3];
                     const bx = gapX + col * (cardW + gapX);
-                    const by = 8 + row * 155;
+                    const by = 8 + row * (cardW * 0.96 + 18);
                     return {
                         ...card,
                         x: bx + (shuffled ? Math.random() * 16 - 8 : 0),
